@@ -1,0 +1,42 @@
+[package]
+name = "kde-material-you"
+version = "1.0.0"
+edition = "2021"
+description = "Material You colors for KDE/Qt apps, Konsole, KSyntaxHighlighting and pywal consumers"
+license = "MIT"
+
+[[bin]]
+name = "kde-material-you"
+path = "src/main.rs"
+
+[features]
+# Reproduces the misplaced parenthesis in upstream's linear->sRGB transfer, so
+# the differential tests against upstream's Python can demand an exact match.
+# Never enable this in a real build; it darkens every blended colour.
+upstream-gamma-bug = []
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive", "wrap_help"] }
+image = { version = "0.25", default-features = false, features = [
+  "png",
+  "jpeg",
+  "webp",
+  "gif",
+  "bmp",
+  "tiff",
+] }
+material-colors = { git = "https://github.com/Aiving/material-colors.git", rev = "3fe7f52cde8c221d9a44dec84bca3706a71bb080", default-features = false, features = [
+  "std",
+  "quantize",
+] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha1_smol = "1"
+toml = "0.8"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
